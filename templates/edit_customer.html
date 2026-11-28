@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="fa fa-edit text-info"></i>
+    Edit Customer
+</h2>
+
+<div class="card custom-table-card p-4">
+
+<form method="POST">
+
+    <!-- NAME -->
+    <input type="text"
+           name="name"
+           value="{{ customer[1] }}"
+           class="form-control mb-3"
+           placeholder="Customer Name"
+           required>
+
+    <!-- CONTACT -->
+    <input type="text"
+           name="contact"
+           value="{{ customer[2] }}"
+           class="form-control mb-3"
+           placeholder="Contact"
+           required>
+
+    <!-- ADDRESS -->
+    <input type="text"
+           name="address"
+           value="{{ customer[3] }}"
+           class="form-control mb-3"
+           placeholder="Address"
+           required>
+
+    <!-- BUTTON -->
+    <button class="btn btn-success">
+        <i class="fa fa-save"></i>
+        Update Customer
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

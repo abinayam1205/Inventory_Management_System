@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* Cards (same as your old design) */
+.card-box {
+    background: #020617;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    transition: 0.3s;
+    border:1px solid #0f3470;
+}
+
+.card-box:hover {
+    transform: translateY(-5px);
+    box-shadow:0 0 25px rgba(59,130,246,0.25);
+}
+
+.icon {
+    width: 50px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Icon Colors */
+.blue { background: #3b82f6; }
+.green { background: #10b981; }
+.orange { background: #f59e0b; }
+.purple { background: #8b5cf6; }
+.red { background: #ef4444; }
+.cyan { background: #06b6d4; }
+
+.dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 35px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.dashboard-title i {
+    color: #6366f1;
+    font-size: 30px;
+}
+
+</style>
+
+<!-- TITLE -->
+<div class="dashboard-title">
+    <i class="fa fa-chart-pie"></i>
+    <span>Dashboard</span>
+</div>
+
+<!-- CARDS -->
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card-box">
+            <div>
+                <h6>Total Products</h6>
+                <h4>{{ total_products }}</h4>
+            </div>
+            <div class="icon blue"><i class="fa fa-box"></i></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box">
+            <div>
+                <h6>Stock Value</h6>
+                <h4 class="text-success">₹ {{ total_value }}</h4>
+            </div>
+            <div class="icon green"><i class="fa fa-dollar-sign"></i></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box">
+            <div>
+                <h6>Low Stock Items</h6>
+                <h4>
+                    {{ products | selectattr(2, "lt", 5) | list | length }}
+                </h4>
+            </div>
+            <div class="icon orange"><i class="fa fa-exclamation-triangle"></i></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box">
+            <div>
+                <h6>Total Quantity</h6>
+                <h4>{{ total_quantity }}</h4>
+            </div>
+            <div class="icon purple"><i class="fa fa-layer-group"></i></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box">
+            <div>
+                <h6>Suppliers</h6>
+                <h4>{{ total_suppliers }}</h4>
+            </div>
+            <div class="icon red"><i class="fa fa-truck"></i></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-box">
+            <div>
+                <h6>Customers</h6>
+                <h4>{{ total_customers }}</h4>
+            </div>
+            <div class="icon cyan"><i class="fa fa-users"></i></div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

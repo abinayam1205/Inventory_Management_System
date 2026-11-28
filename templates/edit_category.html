@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Edit Category</h3>
+
+<form method="POST">
+    <input type="text" name="name" value="{{ category[1] }}" class="form-control mb-3">
+    <button class="btn btn-success">Update</button>
+</form>
+
+{% endblock %}

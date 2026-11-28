@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa fa-box text-primary"></i> Products</h2>
+
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+        <i class="fa fa-plus"></i> Add Product
+    </button>
+</div>
+
+<!-- SEARCH + CATEGORY -->
+<form method="GET" id="filterForm" class="row mb-4">
+
+    <!-- SEARCH -->
+    <!-- SEARCH -->
+<div class="col-md-8">
+
+    <div class="search-container">
+
+        <i class="fa fa-search search-icon"></i>
+
+        <input type="text"
+               name="search"
+               class="search-input"
+               placeholder="Search products..."
+               value="{{ request.args.get('search','') }}"
+               onkeyup="autoSubmit()">
+
+    </div>
+
+</div>
+
+    <!-- CATEGORY -->
+    <div class="col-md-4">
+        <select name="category"
+                class="form-control bg-dark text-white border-primary"
+                onchange="autoSubmit()">
+            <option value="">All Categories</option>
+
+            {% for c in categories %}
+                <option value="{{ c[1] }}"
+                {% if request.args.get('category') == c[1] %}selected{% endif %}>
+                    {{ c[1] }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+</form>
+
+<!-- TABLE -->
+<!-- TABLE -->
+<div class="card custom-table-card">
+    <div class="card-body">
+
+        <table class="custom-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Supplier</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in products %}
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <!-- PRODUCT -->
+                    <td class="fw-semibold">
+                        {{ p[1] }}
+                    </td>
+
+                    <!-- CATEGORY -->
+                    <td>
+                        <span class="fw-medium text-light">
+                            {{ p[4] }}
+                        </span>
+                    </td>
+
+                    <!-- SUPPLIER -->
+                    <td>
+                        <span class="text-info fw-medium">
+                            {{ p[5] }}
+                        </span>
+                    </td>
+
+                    <!-- QUANTITY -->
+                    <td>{{ p[2] }}</td>
+
+                    <!-- PRICE -->
+                    <td class="text-success fw-bold">
+                        ₹ {{ p[3] }}
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+                        {% if p[2] < 5 %}
+                            <span class="badge bg-danger">Low</span>
+                        {% else %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- ACTION -->
+                    <td>
+
+                        <a href="/edit/{{ p[0] }}"
+                           class="btn btn-sm btn-outline-info">
+                            <i class="fa fa-edit"></i>
+                        </a>
+
+                        <a href="/delete/{{ p[0] }}"
+                           onclick="return confirm('Delete this product?')"
+                           class="btn btn-sm btn-outline-danger">
+                            <i class="fa fa-trash"></i>
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal fade" id="addModal">
+  <div class="modal-dialog">
+    <div class="modal-content bg-dark text-white">
+
+      <div class="modal-header">
+        <h5 class="modal-title">
+            <i class="fa fa-plus"></i> Add Product
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form method="POST" action="/add_product">
+
+        <div class="modal-body">
+
+            <input type="text" name="name"
+                   class="form-control mb-3"
+                   placeholder="Product Name" required>
+
+            <select name="category" class="form-control mb-3" required>
+                <option value="">Select Category</option>
+
+                {% for c in categories %}
+                    <option value="{{ c[1] }}">{{ c[1] }}</option>
+                {% endfor %}
+            </select>
+            <select name="supplier" class="form-control mb-3" required>
+    <option value="">Select Supplier</option>
+
+    {% for s in suppliers %}
+        <option value="{{ s[1] }}">{{ s[1] }}</option>
+    {% endfor %}
+</select>
+
+            <input type="number" name="qty"
+                   class="form-control mb-3"
+                   placeholder="Quantity" required>
+
+            <input type="number" name="price"
+                   class="form-control mb-3"
+                   placeholder="Price" required>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-success">Add Product</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- AUTO FILTER SCRIPT -->
+<script>
+let timer;
+function autoSubmit() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+        document.getElementById("filterForm").submit();
+    }, 400);
+}
+</script>
+
+{% endblock %}

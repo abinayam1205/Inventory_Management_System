@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa fa-shopping-cart text-primary"></i> Orders</h2>
+
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+        <i class="fa fa-plus"></i> New Order
+    </button>
+</div>
+
+<!-- TABLE -->
+<div class="card custom-table-card">
+    <div class="card-body">
+
+        <table class="table custom-table align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for o in orders %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ o[1] }}</td>
+                    <td>{{ o[2] }}</td>
+                    <td>{{ o[3] }}</td>
+                    <td class="text-success fw-bold">₹ {{ o[4] }}</td>
+                    <td>{{ o[5] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+<!-- ADD ORDER MODAL -->
+<div class="modal fade" id="addModal">
+  <div class="modal-dialog">
+    <div class="modal-content bg-dark text-white">
+
+      <div class="modal-header">
+        <h5 class="modal-title">New Order</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form method="POST">
+
+        <div class="modal-body">
+
+            <!-- CUSTOMER -->
+            <select name="customer" class="form-control mb-3" required>
+                <option value="">Select Customer</option>
+                {% for c in customers %}
+                    <option value="{{ c[1] }}">{{ c[1] }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- PRODUCT -->
+            <select name="product" class="form-control mb-3" required>
+                <option value="">Select Product</option>
+                {% for p in products %}
+                    <option value="{{ p[1] }}">{{ p[1] }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- QUANTITY -->
+            <input type="number" name="quantity"
+                   class="form-control mb-3"
+                   placeholder="Quantity" required>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-success">Place Order</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

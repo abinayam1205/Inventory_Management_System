@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+
+<h3><i class="fa fa-box"></i> Products</h3>
+
+<form method="POST" class="mb-3">
+    <input name="name" class="form-control" placeholder="Enter category">
+    <button class="btn btn-primary mt-2">Add</button>
+</form>
+
+<table class="table table-dark table-striped">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+</tr>
+
+{% for c in categories %}
+<tr>
+    <td>{{ c[0] }}</td>
+    <td>{{ c[1] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
